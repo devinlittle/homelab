@@ -1,0 +1,14 @@
+# build this out later
+build-anywhere host="" ip="":
+  nix run github:nix-community/nixos-anywhere -- \
+  --flake .#{{host}} \
+  --build-on remote \
+  --generate-hardware-config nixos-generate-config ./hosts/{{host}}/hardware-configuration.nix \
+  root@{{ip}}
+rebuild-host host="" ip="":
+  nixos-rebuild switch \
+    --flake .#{{host}} \
+    --target-host devin@{{ip}} \
+    --build-host devin@{{ip}} \
+    --sudo \
+    --ask-sudo-password
