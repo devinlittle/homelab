@@ -25,9 +25,8 @@
     };
     dhcpV4Config.SendHostname = true;
   };
-  services.resolved.enable = true;
-  services.resolved.settings.Resolve.MulticastDNS = "yes";
-  services.journald.extraConfig = "SystemMaxUse=500M";
+  services.resolved.enable = lib.mkDefault true;
+  services.resolved.settings.Resolve.MulticastDNS = lib.mkDefault "yes";
 
   users.mutableUsers = lib.mkDefault true;
   users.users.devin = {
@@ -52,6 +51,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    fastfetch
     vim
     git
     curl
