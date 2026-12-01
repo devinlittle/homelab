@@ -3,7 +3,7 @@
 
   inputs = {
     # if you couldn't tell this is nixpkgs
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     disko.url = "github:nix-community/disko/latest";
     disko.inputs = {
       nixpkgs.follows = "nixpkgs";

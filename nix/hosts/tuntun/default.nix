@@ -1,16 +1,10 @@
 {
-  config,
-  pkgs,
-  lib,
-  ...
-}:
-{
   imports = [
     # System
     ./hardware-configuration.nix
     ../../modules/nixos/base
-    # Services
-    ../../modules/nixos/services/3x-ui.nix
+    # Tunnel Role
+    ../../modules/nixos/roles/tunnel
   ];
 
   networking.hostName = "tuntun";
@@ -22,10 +16,5 @@
     networkConfig.MulticastDNS = true;
   };
 
-  environment.systemPackages = with pkgs; [
-    toilet
-    cmatrix
-  ];
-
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
