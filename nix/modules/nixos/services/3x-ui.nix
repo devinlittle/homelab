@@ -9,7 +9,7 @@
   ];
 
   virtualisation.oci-containers.containers."3x-ui" = {
-    image = "ghcr.io/mhsanaei/3x-ui:v3.11.0";
+    image = "ghcr.io/mhsanaei/3x-ui:v3.12.0";
     autoStart = true;
     extraOptions = [
       "--network=host"
