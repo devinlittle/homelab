@@ -34,7 +34,7 @@
     "d /var/lib/wg-easy 0750 root root -"
   ];
 
-  systemd.services.podman-wg-network-create = {
+  systemd.services."podman-wg-network-create" = {
     description = "create wg podman network";
     before = [ "wg-easy.service" ];
     requires = [ "podman.service" ];

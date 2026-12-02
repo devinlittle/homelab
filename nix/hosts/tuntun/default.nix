@@ -2,7 +2,6 @@
   imports = [
     # System
     ./hardware-configuration.nix
-    ../../modules/nixos/base
     # Tunnel Role
     ../../modules/nixos/roles/tunnel
   ];

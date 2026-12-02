@@ -57,6 +57,7 @@
     curl
     tmux
     btop
+    iperf3
     bind.dnsutils
     xfsprogs
   ];
