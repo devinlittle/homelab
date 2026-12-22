@@ -4,38 +4,47 @@
   inputs = {
     # if you couldn't tell this is nixpkgs
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    disko.url = "github:nix-community/disko/latest";
-    disko.inputs = {
-      nixpkgs.follows = "nixpkgs";
+
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
     {
       self,
       nixpkgs,
+      sops-nix,
       disko,
       ...
-    }:
+    }@inputs:
     let
       mkHost =
         {
-          hostName,
+          host,
           system ? "x86_64-linux",
         }:
         nixpkgs.lib.nixosSystem {
           inherit system;
+          specialArgs = { inherit inputs; };
           modules = [
             disko.nixosModules.disko
             ./modules/nixos/base
-            ./hosts/${hostName}
-            ./hosts/${hostName}/disko.nix
+            ./hosts/${host}
+            ./hosts/${host}/disko.nix
           ];
         };
     in
     {
       nixosConfigurations = {
-        tuntun = mkHost { hostName = "tuntun"; };
+        tuntun = mkHost { host = "tuntun"; };
       };
     };
 }

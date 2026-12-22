@@ -28,28 +28,6 @@
   services.resolved.enable = lib.mkDefault true;
   services.resolved.settings.Resolve.MulticastDNS = lib.mkDefault "yes";
 
-  users.mutableUsers = lib.mkDefault true;
-  users.users.devin = {
-    isNormalUser = true;
-    initialPassword = "init_pass";
-    extraGroups = [
-      "wheel"
-      "systemd-journal"
-    ];
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAd9VYvW87VL9rQpJBH+nETFHYKFt/tkcsO48N6vasNS openpgp:0xC4CC9852"
-    ];
-  };
-
-  services.openssh = {
-    enable = true;
-    ports = [ 22 ];
-    settings = {
-      PasswordAuthentication = true; # should be `false` but im testing rn
-      PermitRootLogin = "prohibit-password";
-    };
-  };
-
   environment.systemPackages = with pkgs; [
     fastfetch
     vim
@@ -62,6 +40,57 @@
     xfsprogs
   ];
 
+  imports = [
+    inputs.sops-nix.nixosModules.sops
+  ];
+
+  sops = {
+    defaultSopsFile = ../../../secrets/secrets.yaml;
+  };
+
+  services.kanidm = {
+    enable = true;
+
+    client = {
+      enable = true;
+      settings.uri = "https://auth.home.devinlittle.net";
+    };
+
+    unix = {
+      enable = true;
+      sshIntegration = true;
+      settings = {
+        version = "2";
+        kanidm = {
+          pam_allowed_login_groups = [ "homelab_admins" ];
+
+          map_group = [
+            {
+              local = "wheel";
+              "with" = "homelab_admins";
+            }
+          ];
+        };
+      };
+    };
+  };
+
+  users.users.root = {
+    initialPassword = "root";
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAd9VYvW87VL9rQpJBH+nETFHYKFt/tkcsO48N6vasNS openpgp:0xC4CC9852"
+    ];
+  };
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      PermitRootLogin = "prohibit-password";
+    };
+  };
+
+  # TODO: handle this for raspberrypi hosts?
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

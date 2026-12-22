@@ -1,0 +1,7 @@
+keys:
+  - &devin_yubi F64B0BA9E39DBED521192424DB94FE4BC4CC9852
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - pgp:
+          - *devin_yubi
